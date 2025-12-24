@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<title>LOVE QUEST – 1 ГОДИНА ЗАЕДНО</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #1e1e2f;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+.card {
+    background: #2b2b40;
+    padding: 25px;
+    border-radius: 14px;
+    max-width: 650px;
+    margin: auto;
+}
+button {
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+}
+.choice {
+    background-color: #ff6f91;
+    color: white;
+}
+.start {
+    background-color: #6c63ff;
+    color: white;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>🎮 LOVE QUEST</h1>
+<h3>1 ГОДИНА ЗАЕДНО</h3>
+
+<p id="text">
+Преди 1 година двама герои се срещат…<br>
+Готов ли си да преминеш нивата на любовта?
+</p>
+
+<div id="buttons">
+<button class="start" onclick="startGame()">START GAME</button>
+</div>
+</div>
+
+<script>
+let level = 0;
+
+function startGame() {
+    level = 1;
+    showLevel();
+}
+
+function showLevel() {
+    const text = document.getElementById("text");
+    const buttons = document.getElementById("buttons");
+
+    buttons.innerHTML = "";
+
+    if (level === 1) {
+        text.innerHTML = "🟢 НИВО 1: ПЪРВАТА СРЕЩА<br><br>Какво правиш първо?";
+        buttons.innerHTML = `
+            <button class="choice" onclick="nextLevel()">😊 Усмихвам се</button>
+            <button class="choice" onclick="nextLevel()">💬 Започвам разговор</button>
+        `;
+    }
+
+    if (level === 2) {
+        text.innerHTML = "🟡 НИВО 2: СМЕХЪТ Е СИЛА<br><br>Скуката напада! Как я побеждаваш?";
+        buttons.innerHTML = `
+            <button class="choice" onclick="nextLevel()">😂 Вътрешна шега</button>
+            <button class="choice" onclick="nextLevel()">🎮 Игра заедно</button>
+        `;
+    }
+
+    if (level === 3) {
+        text.innerHTML = "🟠 НИВО 3: ТРУДНИТЕ ДНИ<br><br>Лош ден се появява. Как реагираш?";
+        buttons.innerHTML = `
+            <button class="choice" onclick="nextLevel()">💖 Подкрепа и прегръдка</button>
+            <button class="choice" onclick="nextLevel()">🧠 Спокоен разговор</button>
+        `;
+    }
+
+    if (level === 4) {
+        text.innerHTML = "🔵 НИВО 4: ГЕЙМИНГ ВЕЧЕР<br><br>Какво избирате тази вечер?";
+        buttons.innerHTML = `
+            <button class="choice" onclick="nextLevel()">🎮 Кооперативна игра</button>
+            <button class="choice" onclick="nextLevel()">🍿 Филм + пуканки</button>
+        `;
+    }
+
+    if (level === 5) {
+        text.innerHTML = "🏆 ПОБЕДА!<br><br><b>Отключено постижение:</b><br>1 ГОДИНА ЗАЕДНО – LEGENDARY LOVE<br><br>💛 Избирам те всеки ден.";
+        buttons.innerHTML = `<button class="start" onclick="startGame()">PLAY AGAIN</button>`;
+    }
+}
+
+function nextLevel() {
+    level++;
+    showLevel();
+}
+</script>
+
+</body>
+</html>
